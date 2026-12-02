@@ -1,30 +1,354 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal Calificaciones</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="container">
-    <h1>Portal Calificaciones</h1>
-    <p class="sub">PruebaPortal - Cali</p>
+<title>Licenciatura en Derecho</title>
 
-    <input id="buscador" type="text" placeholder="Buscar alumno...">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0; font-family:Arial, sans-serif; background:#0A2A3B}
 
-    <table>
-      <thead>
-        <tr><th>Alumno</th><th>Materia</th><th>Calificación</th></tr>
-      </thead>
-      <tbody id="tabla">
-        <tr><td>Juan Pérez</td><td>Matemáticas</td><td>9.5</td></tr>
-        <tr><td>María López</td><td>Español</td><td>8.8</td></tr>
-        <tr><td>Carlos Ruiz</td><td>Ciencias</td><td>10</td></tr>
-        <tr><td>Ana Torres</td><td>Historia</td><td>9.0</td></tr>
-      </tbody>
-    </table>
+  .ritmo{
+    background:#0A2A3B;
+    padding:40px;
+    display:flex;
+    align-items:center;
+    gap:40px;
+    width:100%;
+  }
+  .ritmo-texto{flex:1; min-width:0}
+  .ritmo-badge{
+    display:inline-block;
+    background:#C9A86A;
+    color:#0A2A3B;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    padding:7px 12px;
+    border-radius:20px;
+    margin-bottom:16px;
+  }
+  .ritmo h1{
+    font-size:48px;
+    color:#E8E0C8;
+    margin:0 0 8px;
+    line-height:1.05;
+    font-weight:800;
+  }
+  .ritmo h1 em{
+    font-family:Georgia, serif;
+    font-weight:400;
+    font-style:italic;
+    display:block;
+  }
+  .ritmo h2{
+    font-size:20px;
+    color:#F2D9A0;
+    letter-spacing:2px;
+    font-weight:400;
+    margin:0 0 16px;
+  }
+  .ritmo-texto p{
+    font-size:17px;
+    line-height:1.6;
+    color:#D6E2E8;
+    max-width:480px;
+    margin:0;
+  }
+    .ritmo-btn{
+    display:inline-block;
+    margin-top:16px;
+    color:#F2D9A0;
+    text-decoration:underline;
+  }
+
+  .ritmo-btn2{
+    display:inline-block;
+    margin-top:16px;
+    color:#F2D9A0;
+    text-decoration:underline;
+  }
+
+  .ritmo-imagen{flex:1; min-width:0}
+  .ritmo-imagen img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:16px;
+    display:block;
+  }
+
+  /* CARD DE ABAJO */
+  .plan{
+    padding:20px 40px 40px 40px;
+    background:#0A2A3B;
+  }
+  .card{
+    background:#F6F1E2;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.12);
+    max-width:1260px;
+    margin:0 auto;
+    text-align:left;
+  }
+  .card h3{
+    margin-top:0;
+    color:#1a3a5f;
+    font-size:22px;
+  }
+  .card p{
+    line-height:1.6;
+    color:#333;
+  }
+
+
+   /* CARD DE ABAJO */
+  .plan2{
+  background:#0A2A3B;
+  padding:20px;
+}
+
+.card2{
+  background:#F6F1E2;
+  padding:28px 22px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(10,42,59,.10);
+  max-width:520px;
+  margin:0 auto;
+}
+
+.card2 h3{
+  font-size:12px;
+  letter-spacing:3px;
+  color:#1B3A4A;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.card2 h2{
+  font-family:Georgia, serif;
+  font-size:32px;
+  font-weight:400;
+  color:#102E3A;
+  line-height:1.1;
+  margin-bottom:20px;
+  padding-bottom:18px;
+  border-bottom:1px solid #E8E0C8;
+}
+
+.card2 p{
+  font-size:16px;
+  line-height:1.5;
+  color:#33464D;
+  padding:12px 12px 12px 34px;
+  border-bottom:1px solid #F0EAD6;
+  position:relative;
+}
+
+.card2 p:last-child{
+  border-bottom:none;
+}
+
+/* el puntito dorado */
+.card2 p::before{
+  content:"•";
+  position:absolute;
+  left:12px;
+  top:12px;
+  color:#d6a92b;
+  font-size:20px;
+  font-weight:800;
+}
+  
+
+.plan-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:20px;
+  align-items:stretch;
+}
+
+.plan-grid .card{
+  margin-top:0;
+  height:100%;
+  max-width:none;
+}
+
+
+  @media (max-width:768px){
+    .ritmo{flex-direction:column; padding:28px 20px}
+    .ritmo h1{font-size:36px}
+    .ritmo-imagen img{height:260px}
+    .plan{padding:20px}
+    .plan-grid{
+  grid-template-columns: 1fr;
+
+}
+  }
+</style>
+
+<section class="ritmo">
+  <div class="ritmo-texto">
+    <span class="ritmo-badge">RVOE SEP 2012380 • 12 NOVIEMBRE 2001</span>
+    <h1>LICENCIATURA <em>EN DERECHO</em></h1>
+    <h2>PERFIL DEL EGRESADO</h2>
+    <p>Forma profesionales emprendedores, éticos y humanistas, capaces de generar proyectos y defender el Derecho con responsabilidad.</p>
+    <a href="#como-estudiar" class="ritmo-btn">Ver Perfil Completo</a>
+    <br>
+    <a href="#plan-estudios" class="ritmo-btn2">Ver Plan de Estudios</a>
   </div>
-<script src="app.js"></script>
-</body>
-</html>
+
+  <div class="ritmo-imagen">
+    <img src="LogoDerechos.png" alt="Licenciatura en Derecho">
+  </div>
+</section>
+
+
+
+<section class="plan">
+  <section id="como-estudiar" class="card">
+    <h3>Ofrece:</h3>
+    <p>Formar profesionales del Derecho emprendedores y capaces de generar proyectos, desarrollarlos y gestionarlos.</p>
+    <p>La Licenciatura en Derecho busca integrar profesionales con una clara conciencia del sentido ético de su actividad, de modo tal, que la realicen con responsabilidad y honestidad.</p>
+    <p>Nos proponemos formar abogados capaces de crear equipos de trabajo, manejando adecuadamente las relaciones interpersonales, aportando propuestas y, en su caso, ejerciendo apropiadamente el liderazgo.</p>
+    <p>Buscamos que el profesional egresado de nuestra carrera actúe con firmeza en la defensa del Derecho, siempre con pleno respeto a la persona humana y tolerancia a la diversidad de pensamiento.</p>
+    <p>El egresado del cesvi deberá ser un profesional humanista, interesado en conocer y comprender la realidad social, orientado al bien común, a la justicia y a la verdad.</p>
+    <h3>Se espera que nuestros estudiantes:</h3>
+    <p>Estén dotados de valores, de ética y moralidad que les permitan encarar los conceptos del derecho y de la justicia en su verdadera dimensión, acorde a los más altos principios, valores y objetivos de una adecuada convivencia social.</p>
+    <p>Tengan conocimientos y criterios básicos en el área de las Ciencias Sociales y las humanidades que le permitan una comprensión del Derecho y su trascendencia social, así como del ejercicio de las diversas formas jurídicas.</p>
+    <p>Sean Profesionales conscientes de su realidad y su contexto para proponer soluciones a los problemas que se le planteen.</p>
+    <p>Posean habilidades para expresarse en forma oral y escrita con dominio del lenguaje jurídico.</p>
+  </section>
+</section>
+
+<div class="plan-grid">
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>PRIMER SEMESTRE</h2>
+    <p>Introducción al Estudio del Derecho</p>
+    <p>Sociología</p>
+    <p>Derecho Romano</p>
+    <p>Sistemas Jurídicos Contemporáneos</p>
+    <p>Métodos y Técnicas de Investigación Jurídica</p>
+    <p>Curso Básico de Computación</p>
+    <p>Ingles I</p>
+  </section>
+</section>
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>SEGUNDO SEMESTRE</h2>
+    <p>Deontología Jurídica</p>
+    <p>Derecho Civil I</p>
+    <p>Historia del Derecho Patrio</p>
+    <p>Derecho Penal I</p>
+    <p>Lexicología Jurídica</p>
+    <p>Teoría Económica</p>
+    <p>Ingles II</p>
+  </section>
+</section>
+
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>TERCER SEMESTRE</h2>
+    <p>Derecho Constitucional</p>
+    <p>Derecho Civil II</p>
+    <p>Teoría General del Estado</p>
+    <p>Derecho Penal II</p>
+    <p>Teoría General del Proceso</p>
+    <p>Historia de las Doctrinas</p>
+    <p>Económicas</p>
+    <p>Ingles III</p>
+  </section>
+</section>
+</div>
+
+<div class="plan-grid">
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>CUARTO SEMESTRE</h2>
+    <p>Garantías Individuales y Sociales</p>
+    <p>Derecho Civil III</p>
+    <p>Ciencia Política</p>
+    <p>Derecho Procesal Penal</p>
+    <p>Derecho Procesal Civil</p>
+    <p>Derecho Administrativo I</p>
+  </section>
+</section>
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>QUINTO SEMESTRE</h2>
+    <p>Amparo</p>
+    <p>Derecho Civil IV</p>
+    <p>Derecho Económico</p>
+    <p>Derecho Mercantil I</p>
+    <p>Derecho del Trabajo I</p>
+    <p>Derecho Administrativo II</p>
+  </section>
+</section>
+
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>SEXTO SEMESTRE</h2>
+    <p>Derecho Fiscal</p>
+    <p>Propiedad Industrial y Derechos de Autor</p>
+    <p>Derecho Internacional Público</p>
+    <p>Derecho Mercantil II</p>
+    <p>Derecho del trabajo II</p>
+    <p>Derecho Agrario</p>
+  </section>
+</section>
+</div>
+
+
+<div class="plan-grid">
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>SEPTIMO SEMESTRE</h2>
+    <p>Derecho Procesal  Fiscal</p>
+    <p>Derecho Empresarial</p>
+    <p>Derecho Internacional Privado</p>
+    <p>Práctica Forense  de Derecho  Privado</p>
+    <p>Contratos Mercantiles</p>
+    <p>Derecho de la Seguridad Social</p>
+    <p>Derecho Procesal del Trabajo</p>
+  </section>
+</section>
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>OCTAVO SEMESTRE</h2>
+    <p>Filosofia del Derecho</p>
+    <p>Derecho Bancario y Bursatil</p>
+    <p>Seminario de Opciones de Titulación</p>
+    <p>Práctica Forense de Derecho Penal</p>
+    <p>Materia optativa I</p>
+    <p>Materia optativa II</p>
+  </section>
+</section>
+
+
+<section class="plan2">
+  <section id="plan-estudios" class="card2">
+    <h3>Plan de Estudios</h3>
+    <h2>MATERIAS OPTATIVAS</h2>
+    <p>Derecho Penitenciario</p>
+    <p>Criminología</p>
+    <p>Derecho Notarial y Registral</p>
+    <p>Seguros y Fianzas</p>
+    <p>Derecho Financiero</p>
+    <p>Derecho Ecológico</p>
+    <p>Derecho Aduanero</p>
+    <p>Introducción a la Informática Jurídica</p>
+  </section>
+</section>
+</div>
