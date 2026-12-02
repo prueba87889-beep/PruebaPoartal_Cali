@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Licenciatura en Derecho</title>
 
 <style>
@@ -100,9 +105,9 @@
 
 
    /* CARD DE ABAJO */
-  .plan2{
-  background:#0A2A3B;
-  padding:20px;
+.plan2{
+  background:transparent;
+  padding:0;
 }
 
 .card2{
@@ -110,8 +115,9 @@
   padding:28px 22px;
   border-radius:18px;
   box-shadow:0 10px 30px rgba(10,42,59,.10);
-  max-width:520px;
-  margin:0 auto;
+   max-width:none;
+    margin:0;
+    height:100%;
 }
 
 .card2 h3{
@@ -163,7 +169,7 @@
   display:grid;
   grid-template-columns: repeat(3, 1fr);
   gap:20px;
-  align-items:stretch;
+  padding: 0 40px 40px 40px;
 }
 
 .plan-grid .card{
@@ -179,11 +185,14 @@
     .ritmo-imagen img{height:260px}
     .plan{padding:20px}
     .plan-grid{
-  grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
+    padding: 0 20px 20px 20px;
 
 }
   }
 </style>
+</head>
+<body>
 
 <section class="ritmo">
   <div class="ritmo-texto">
@@ -263,9 +272,9 @@
     <p>Ingles III</p>
   </section>
 </section>
-</div>
 
-<div class="plan-grid">
+
+
 <section class="plan2">
   <section id="plan-estudios" class="card2">
     <h3>Plan de Estudios</h3>
@@ -305,10 +314,10 @@
     <p>Derecho Agrario</p>
   </section>
 </section>
-</div>
 
 
-<div class="plan-grid">
+
+
 <section class="plan2">
   <section id="plan-estudios" class="card2">
     <h3>Plan de Estudios</h3>
@@ -352,3 +361,5 @@
   </section>
 </section>
 </div>
+</body>
+</html>
